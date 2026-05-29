@@ -6,6 +6,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.android.mobile.games.app.games.fruitmerge.ui.FruitMergeScreen
 import com.android.mobile.games.app.games.fruitninja.model.FruitNinjaDifficulty
 import com.android.mobile.games.app.games.fruitninja.ui.FruitNinjaMenuScreen
 import com.android.mobile.games.app.games.fruitninja.ui.FruitNinjaScreen
@@ -25,6 +26,9 @@ fun AppNavigation() {
             MainMenuScreen(
                 onFruitNinjaClick = {
                     navController.navigate(AppRoute.FruitNinjaMenu.route)
+                },
+                onFruitMergeClick = {
+                    navController.navigate(AppRoute.FruitMergeGame.route)
                 }
             )
         }
@@ -63,6 +67,14 @@ fun AppNavigation() {
 
             FruitNinjaScreen(
                 difficulty = difficulty,
+                onBackToMenuClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(AppRoute.FruitMergeGame.route) {
+            FruitMergeScreen(
                 onBackToMenuClick = {
                     navController.popBackStack()
                 }

@@ -18,7 +18,8 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun MainMenuScreen(
-    onFruitNinjaClick: () -> Unit
+    onFruitNinjaClick: () -> Unit,
+    onFruitMergeClick: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -60,7 +61,7 @@ fun MainMenuScreen(
         GameMenuButton(
             title = "Fruit Merge",
             description = "Combina frutas iguales para crear frutas más grandes.",
-            onClick = {}
+            onClick = onFruitMergeClick
         )
     }
 }
