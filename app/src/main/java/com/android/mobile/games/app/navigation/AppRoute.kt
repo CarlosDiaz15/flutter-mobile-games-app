@@ -11,4 +11,6 @@ sealed class AppRoute(val route: String) {
             return "fruit_ninja_game/$difficulty"
         }
     }
+
+    data object FruitMergeGame : AppRoute("fruit_merge_game")
 }
