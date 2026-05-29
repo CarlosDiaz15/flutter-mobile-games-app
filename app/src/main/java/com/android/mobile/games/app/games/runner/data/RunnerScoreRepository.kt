@@ -1,11 +1,9 @@
 package com.android.mobile.games.app.games.runner.data
 
 import android.content.Context
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.android.mobile.games.app.data.BestScoreStore
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 
 private const val RUNNER_SCORE_DATASTORE_NAME = "runner_scores"
 
@@ -14,26 +12,18 @@ private val Context.runnerScoreDataStore by preferencesDataStore(
 )
 
 class RunnerScoreRepository(
-    private val context: Context
+    context: Context
 ) {
 
+    private val bestScoreStore = BestScoreStore(
+        dataStore = context.runnerScoreDataStore
+    )
+
     fun getBestScore(): Flow<Int> {
-        return context.runnerScoreDataStore.data.map { preferences ->
-            preferences[BEST_SCORE_KEY] ?: 0
-        }
+        return bestScoreStore.getBestScore()
     }
 
     suspend fun saveBestScoreIfNeeded(score: Int) {
-        context.runnerScoreDataStore.edit { preferences ->
-            val currentBestScore = preferences[BEST_SCORE_KEY] ?: 0
-
-            if (score > currentBestScore) {
-                preferences[BEST_SCORE_KEY] = score
-            }
-        }
-    }
-
-    private companion object {
-        val BEST_SCORE_KEY = intPreferencesKey(name = "best_score")
+        bestScoreStore.saveBestScoreIfNeeded(score = score)
     }
 }
