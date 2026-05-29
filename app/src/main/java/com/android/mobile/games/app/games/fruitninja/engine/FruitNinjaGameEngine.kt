@@ -53,7 +53,15 @@ class FruitNinjaGameEngine(
 
         frameCounter++
 
-        val movedItems = moveItems(state.items)
+        val playfieldScale = getPlayfieldScale(
+            screenWidth = screenWidth,
+            screenHeight = screenHeight
+        )
+
+        val movedItems = moveItems(
+            items = state.items,
+            playfieldScale = playfieldScale
+        )
 
         val visibleItems = getVisibleItems(
             items = movedItems,
@@ -163,11 +171,12 @@ class FruitNinjaGameEngine(
     }
 
     private fun moveItems(
-        items: List<FruitNinjaItem>
+        items: List<FruitNinjaItem>,
+        playfieldScale: Float
     ): List<FruitNinjaItem> {
         return items.map { item ->
             val updatedVelocity = item.velocity.copy(
-                y = item.velocity.y + difficulty.gravity
+                y = item.velocity.y + difficulty.gravity * playfieldScale
             )
 
             val updatedPosition = item.position + updatedVelocity
@@ -313,4 +322,15 @@ class FruitNinjaGameEngine(
             maxAgeFrames = EXPLOSION_MAX_AGE_FRAMES
         )
     }
+}
+
+private fun getPlayfieldScale(
+    screenWidth: Float,
+    screenHeight: Float
+): Float {
+    val widthScale = screenWidth / 411f
+    val heightScale = screenHeight / 891f
+
+    return minOf(widthScale, heightScale)
+        .coerceIn(0.74f, 1.28f)
 }
