@@ -18,6 +18,7 @@ import com.android.mobile.games.app.games.fruitninja.model.FruitNinjaDifficulty
 import com.android.mobile.games.app.games.fruitninja.ui.FruitNinjaMenuScreen
 import com.android.mobile.games.app.games.fruitninja.ui.FruitNinjaScreen
 import com.android.mobile.games.app.games.runner.ui.RunnerScreen
+import com.android.mobile.games.app.ui.screens.GameMenuItem
 import com.android.mobile.games.app.ui.screens.MainMenuScreen
 
 private const val DIFFICULTY_ARGUMENT = "difficulty"
@@ -35,18 +36,36 @@ fun AppNavigation() {
     ) {
         composable(AppRoute.MainMenu.route) {
             MainMenuScreen(
-                onFruitNinjaClick = {
-                    navController.navigate(AppRoute.FruitNinjaMenu.route)
-                },
-                onCatchGameClick = {
-                    navController.navigate(AppRoute.CatchGameMenu.route)
-                },
-                onRunnerGameClick = {
-                    navController.navigate(AppRoute.RunnerGame.route)
-                },
-                onFruitMergeClick = {
-                    navController.navigate(AppRoute.FruitMergeGame.route)
-                }
+                games = listOf(
+                    GameMenuItem(
+                        title = "Fruit Ninja",
+                        description = "Corta frutas y evita tocar bombas.",
+                        onClick = {
+                            navController.navigate(AppRoute.FruitNinjaMenu.route)
+                        }
+                    ),
+                    GameMenuItem(
+                        title = "Catch Game",
+                        description = "Atrapa objetos que caen del cielo.",
+                        onClick = {
+                            navController.navigate(AppRoute.CatchGameMenu.route)
+                        }
+                    ),
+                    GameMenuItem(
+                        title = "Runner Game",
+                        description = "Salta obstáculos al estilo dinosaurio.",
+                        onClick = {
+                            navController.navigate(AppRoute.RunnerGame.route)
+                        }
+                    ),
+                    GameMenuItem(
+                        title = "Fruit Merge",
+                        description = "Combina frutas iguales para crear frutas más grandes.",
+                        onClick = {
+                            navController.navigate(AppRoute.FruitMergeGame.route)
+                        }
+                    )
+                )
             )
         }
 
