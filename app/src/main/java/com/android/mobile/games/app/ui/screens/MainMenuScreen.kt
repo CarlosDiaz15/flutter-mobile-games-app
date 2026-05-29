@@ -18,10 +18,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun MainMenuScreen(
-    onFruitNinjaClick: () -> Unit,
-    onCatchGameClick: () -> Unit,
-    onRunnerGameClick: () -> Unit,
-    onFruitMergeClick: () -> Unit
+    games: List<GameMenuItem>
 ) {
     Column(
         modifier = Modifier
@@ -42,29 +39,13 @@ fun MainMenuScreen(
             modifier = Modifier.padding(top = 8.dp, bottom = 32.dp)
         )
 
-        GameMenuButton(
-            title = "Fruit Ninja",
-            description = "Corta frutas y evita tocar bombas.",
-            onClick = onFruitNinjaClick
-        )
-
-        GameMenuButton(
-            title = "Catch Game",
-            description = "Atrapa objetos que caen del cielo.",
-            onClick = onCatchGameClick
-        )
-
-        GameMenuButton(
-            title = "Runner Game",
-            description = "Salta obstáculos al estilo dinosaurio.",
-            onClick = onRunnerGameClick
-        )
-
-        GameMenuButton(
-            title = "Fruit Merge",
-            description = "Combina frutas iguales para crear frutas más grandes.",
-            onClick = onFruitMergeClick
-        )
+        games.forEach { game ->
+            GameMenuButton(
+                title = game.title,
+                description = game.description,
+                onClick = game.onClick
+            )
+        }
     }
 }
 
