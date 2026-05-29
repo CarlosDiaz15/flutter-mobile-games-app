@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 fun MainMenuScreen(
     onFruitNinjaClick: () -> Unit,
     onCatchGameClick: () -> Unit,
+    onRunnerGameClick: () -> Unit,
     onFruitMergeClick: () -> Unit
 ) {
     Column(
@@ -56,7 +57,7 @@ fun MainMenuScreen(
         GameMenuButton(
             title = "Runner Game",
             description = "Salta obstáculos al estilo dinosaurio.",
-            onClick = {}
+            onClick = onRunnerGameClick
         )
 
         GameMenuButton(

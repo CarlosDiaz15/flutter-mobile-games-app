@@ -17,6 +17,7 @@ import com.android.mobile.games.app.games.fruitmerge.ui.FruitMergeScreen
 import com.android.mobile.games.app.games.fruitninja.model.FruitNinjaDifficulty
 import com.android.mobile.games.app.games.fruitninja.ui.FruitNinjaMenuScreen
 import com.android.mobile.games.app.games.fruitninja.ui.FruitNinjaScreen
+import com.android.mobile.games.app.games.runner.ui.RunnerScreen
 import com.android.mobile.games.app.ui.screens.MainMenuScreen
 
 private const val DIFFICULTY_ARGUMENT = "difficulty"
@@ -39,6 +40,9 @@ fun AppNavigation() {
                 },
                 onCatchGameClick = {
                     navController.navigate(AppRoute.CatchGameMenu.route)
+                },
+                onRunnerGameClick = {
+                    navController.navigate(AppRoute.RunnerGame.route)
                 },
                 onFruitMergeClick = {
                     navController.navigate(AppRoute.FruitMergeGame.route)
@@ -64,6 +68,14 @@ fun AppNavigation() {
         composable(AppRoute.CatchGame.route) {
             CatchGameScreen(
                 difficulty = catchGameDifficulty,
+                onBackToMenuClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(AppRoute.RunnerGame.route) {
+            RunnerScreen(
                 onBackToMenuClick = {
                     navController.popBackStack()
                 }
